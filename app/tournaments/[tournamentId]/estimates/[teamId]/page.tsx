@@ -3,7 +3,6 @@ import { requireUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { areTeamEstimatesEditable, teamEstimatesClosedReason } from "@/lib/rounds/status";
 import { DispositionBadge } from "@/components/lists/DispositionBadge";
-import { ruleKey } from "@/lib/validation/army";
 import { wahapediaLinks } from "@/lib/wahapedia/links";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { PageHelp } from "@/components/help/PageHelp";
@@ -94,8 +93,6 @@ export default async function MyEstimatesPage({
     { data: opponents },
     { data: teammates },
     { data: estimates },
-    { data: armyRules },
-    { data: detachmentRules },
   ] = await Promise.all([
     supabase
       .from("players")
@@ -113,8 +110,6 @@ export default async function MyEstimatesPage({
       .from("estimates")
       .select("player_id, opponent_player_id, value, comment")
       .eq("tournament_id", tournamentId),
-    supabase.from("army_rules").select("army, rule"),
-    supabase.from("detachment_rules").select("army, detachment, rule"),
   ]);
 
   const byOpponent = new Map<string, { value: EstimateValue; comment: string | null }>(
@@ -124,8 +119,6 @@ export default async function MyEstimatesPage({
   );
 
   const targets: EstimateTarget[] = (opponents ?? []).map((opponent) => {
-    const key = ruleKey(opponent.army);
-    const detachKey = ruleKey(opponent.detachment ?? "");
     const estimate = byOpponent.get(opponent.id);
 
     return {
@@ -138,13 +131,6 @@ export default async function MyEstimatesPage({
         listContent: opponent.list_content,
         notes: opponent.notes,
         disposition: opponent.disposition,
-        armyRule: armyRules?.find((row) => ruleKey(row.army) === key)?.rule ?? null,
-        detachmentRule:
-          detachKey.length > 0
-            ? (detachmentRules?.find(
-                (row) => ruleKey(row.army) === key && ruleKey(row.detachment) === detachKey,
-              )?.rule ?? null)
-            : null,
         wahapedia: wahapediaLinks(opponent.army, opponent.detachment, opponent.list_content),
       },
       value: estimate?.value ?? null,

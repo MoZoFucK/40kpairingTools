@@ -1,7 +1,6 @@
 import { dispositionColor } from "@/lib/lists/dispositions";
 import { missionsOfMatch } from "@/lib/lists/missions";
 import { DispositionBadge } from "./DispositionBadge";
-import { MissionSummary } from "./MissionSummary";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import {
   DISPOSITION_TABLE_URL,
@@ -13,9 +12,9 @@ import {
 /**
  * Mission primaire d'un affrontement, déduite des deux dispositions.
  *
- * `detailed` développe le croisement et le résumé de la mission, pour aider le joueur à
- * poser son estimé. Sans ce mode, seul le nom est affiché : pendant le pairing, l'écran
- * est déjà dense et le coach n'a besoin que du nom.
+ * `detailed` développe le croisement, les deux missions et les layouts de table, chacun
+ * lié à Wahapedia, pour aider le joueur à poser son estimé. Sans ce mode, seul le nom est
+ * affiché : pendant le pairing, l'écran est déjà dense et le coach n'a besoin que du nom.
  *
  * La mission prend la couleur de notre disposition, comme sur la matrice gdmissions :
  * chaque mission appartient à la famille de la disposition qui la joue.
@@ -77,9 +76,6 @@ export function MissionBadge({
             {ours.name}
           </ExternalLink>
         </div>
-        {ours.summary ? (
-          <MissionSummary summary={ours.summary} className="small mt-1 mb-0" />
-        ) : null}
       </div>
 
       {theirs ? (
@@ -93,12 +89,6 @@ export function MissionBadge({
               {theirs.name}
             </ExternalLink>
           </div>
-          {theirs.summary ? (
-            <MissionSummary
-              summary={theirs.summary}
-              className="small text-body-secondary mt-1 mb-0"
-            />
-          ) : null}
         </div>
       ) : null}
 

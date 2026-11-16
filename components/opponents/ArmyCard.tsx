@@ -20,9 +20,11 @@ export interface ArmyCardData {
   listContent: string | null;
   disposition?: string | null;
   notes?: string | null;
-  armyRule?: string | null;
-  detachmentRule?: string | null;
-  /** Calculés côté serveur (lib/wahapedia/links.ts) : l'index ne part pas au navigateur. */
+  /**
+   * Liens vers l'armée, les détachements et les unités : les règles se lisent sur
+   * Wahapedia, l'application ne les recopie pas. Calculés côté serveur
+   * (lib/wahapedia/links.ts) : l'index ne part pas au navigateur.
+   */
   wahapedia?: WahapediaLinks | null;
 }
 
@@ -100,25 +102,6 @@ export function ArmyCard({
         {player.notes ? (
           <div className="mt-3">
             <CoachNote notes={player.notes} />
-          </div>
-        ) : null}
-
-        {player.armyRule || player.detachmentRule ? (
-          <div className="mt-3">
-            <h4 className="text-uppercase text-body-secondary small mb-2">
-              Règles importantes
-            </h4>
-            {player.armyRule ? (
-              <p className="small mb-2">
-                <span className="fw-semibold">{player.army}</span> — {player.armyRule}
-              </p>
-            ) : null}
-            {player.detachmentRule && player.detachment ? (
-              <p className="small mb-0">
-                <span className="fw-semibold">{player.detachment}</span> —{" "}
-                {player.detachmentRule}
-              </p>
-            ) : null}
           </div>
         ) : null}
 

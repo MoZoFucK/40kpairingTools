@@ -20,15 +20,17 @@ test.describe("parcours du coach", () => {
     await expect(page.getByText("Alpha")).toBeVisible();
   });
 
-  test("consulte les listes adverses et leurs règles", async ({ page }) => {
+  test("consulte les listes adverses et leurs liens Wahapedia", async ({ page }) => {
     await openDemoTournament(page);
     await page.getByRole("link", { name: "Équipes adverses" }).click();
     await page.getByRole("link", { name: "Équipe adverse" }).click();
 
     await expect(page.getByText("Opposant 1")).toBeVisible();
-    await expect(page.getByText("Awakened Dynasty").first()).toBeVisible();
-    // Les règles du référentiel sont restituées sur la fiche (§17).
-    await expect(page.getByText(/Protocoles de réanimation/)).toBeVisible();
+    // Les règles ne sont plus recopiées : le détachement renvoie à Wahapedia.
+    await expect(page.getByRole("link", { name: /Awakened Dynasty/ }).first()).toHaveAttribute(
+      "href",
+      /wahapedia\.ru\/.+#Awakened-Dynasty$/,
+    );
   });
 
   test("lit la matrice d'estimés et peut la transposer", async ({ page }) => {

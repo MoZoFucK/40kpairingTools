@@ -3,7 +3,6 @@ import { requireUser } from "@/lib/auth/session";
 import { canManageTeam } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { describeMissing, missingListFields } from "@/lib/lists/completeness";
-import { ruleKey } from "@/lib/validation/army";
 import { wahapediaLinks } from "@/lib/wahapedia/links";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { PageHelp } from "@/components/help/PageHelp";
@@ -17,7 +16,7 @@ export const metadata = { title: "Listes de l'équipe — 40K Team Pairing Assis
  *
  * La page du tournoi lui sert à composer l'équipe : fiches éditables, rattachement des
  * comptes. Pour préparer le pairing, il a besoin de l'inverse — lire les six listes
- * comme il lit celles des adversaires, règles d'armée et de détachement comprises.
+ * comme il lit celles des adversaires.
  * Le joueur, lui, voit déjà ces fiches sur la page du tournoi.
  */
 export default async function TeamListsPage({
@@ -48,46 +47,28 @@ export default async function TeamListsPage({
     notFound();
   }
 
-  const [{ data: players }, { data: armyRules }, { data: detachmentRules }] = await Promise.all([
-    ourTeam
-      ? supabase
-          .from("players")
-          .select("id, name, army, detachment, list_name, list_content, user_id, disposition")
-          .eq("team_id", ourTeam.id)
-          .order("created_at", { ascending: true })
-      : Promise.resolve({ data: [] }),
-    supabase.from("army_rules").select("army, rule"),
-    supabase.from("detachment_rules").select("army, detachment, rule"),
-  ]);
+  const { data: players } = ourTeam
+    ? await supabase
+        .from("players")
+        .select("id, name, army, detachment, list_name, list_content, user_id, disposition")
+        .eq("team_id", ourTeam.id)
+        .order("created_at", { ascending: true })
+    : { data: [] };
 
-  // Même rapprochement en mémoire que pour les équipes adverses : le référentiel est court.
-  const roster = (players ?? []).map((player) => {
-    const key = ruleKey(player.army);
-    const detachmentKey = ruleKey(player.detachment ?? "");
-
-    return {
-      id: player.id,
-      hasAccount: player.user_id !== null,
-      missing: missingListFields(player),
-      card: {
-        name: player.name,
-        army: player.army,
-        detachment: player.detachment,
-        listName: player.list_name,
-        listContent: player.list_content,
-        disposition: player.disposition,
-        armyRule: armyRules?.find((row) => ruleKey(row.army) === key)?.rule ?? null,
-        detachmentRule:
-          detachmentKey.length > 0
-            ? (detachmentRules?.find(
-                (row) =>
-                  ruleKey(row.army) === key && ruleKey(row.detachment) === detachmentKey,
-              )?.rule ?? null)
-            : null,
-        wahapedia: wahapediaLinks(player.army, player.detachment, player.list_content),
-      },
-    };
-  });
+  const roster = (players ?? []).map((player) => ({
+    id: player.id,
+    hasAccount: player.user_id !== null,
+    missing: missingListFields(player),
+    card: {
+      name: player.name,
+      army: player.army,
+      detachment: player.detachment,
+      listName: player.list_name,
+      listContent: player.list_content,
+      disposition: player.disposition,
+      wahapedia: wahapediaLinks(player.army, player.detachment, player.list_content),
+    },
+  }));
 
   return (
     <div className="container py-4">

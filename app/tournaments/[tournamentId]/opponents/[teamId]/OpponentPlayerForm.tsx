@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
-import { lookupRules, saveOpponentPlayer, type FormState } from "../actions";
+import { useActionState, useRef, useState } from "react";
+import { saveOpponentPlayer, type FormState } from "../actions";
 import { DispositionSelect } from "@/components/ui/DispositionSelect";
 import { FieldError, FormMessage, SubmitButton } from "@/components/ui/FormFeedback";
 
@@ -22,9 +22,9 @@ export interface EditableOpponent {
  * Saisie d'un joueur adverse.
  *
  * L'enjeu est la vitesse : six joueurs à saisir avant une ronde. Le formulaire se vide et
- * rend le focus au premier champ après chaque ajout, les armées et détachements déjà
- * connus sont proposés en autocomplétion, et les règles se pré-remplissent dès que
- * l'armée saisie est connue du référentiel (§17).
+ * rend le focus au premier champ après chaque ajout, et les armées et détachements déjà
+ * connus sont proposés en autocomplétion. Les règles d'armée et de détachement ne sont
+ * plus saisies : la fiche renvoie à Wahapedia.
  */
 export function OpponentPlayerForm({
   tournamentId,
@@ -46,9 +46,6 @@ export function OpponentPlayerForm({
 
   const [army, setArmy] = useState(player?.army ?? "");
   const [detachment, setDetachment] = useState(player?.detachment ?? "");
-  const [armyRule, setArmyRule] = useState("");
-  const [detachmentRule, setDetachmentRule] = useState("");
-  const [rulesLoaded, setRulesLoaded] = useState(false);
 
   const [state, action] = useActionState(
     async (previous: FormState, formData: FormData) => {
@@ -60,8 +57,6 @@ export function OpponentPlayerForm({
           formRef.current?.reset();
           setArmy("");
           setDetachment("");
-          setArmyRule("");
-          setDetachmentRule("");
           firstFieldRef.current?.focus();
         }
       }
@@ -69,40 +64,6 @@ export function OpponentPlayerForm({
     },
     EMPTY,
   );
-
-  // Pré-remplissage depuis le référentiel, sans jamais écraser une saisie en cours.
-  //
-  // Tous les `setState` vivent dans le callback différé, jamais dans le corps de l'effet :
-  // un état posé pendant l'effet relance un rendu qui relance l'effet.
-  useEffect(() => {
-    const trimmedArmy = army.trim();
-    if (trimmedArmy.length < 3) {
-      return;
-    }
-
-    let cancelled = false;
-
-    const timer = setTimeout(async () => {
-      const found = await lookupRules(trimmedArmy, detachment.trim());
-      if (cancelled) {
-        return;
-      }
-      if (found.armyRule) {
-        setArmyRule((current) => (current.length === 0 ? found.armyRule! : current));
-      }
-      if (found.detachmentRule) {
-        setDetachmentRule((current) =>
-          current.length === 0 ? found.detachmentRule! : current,
-        );
-      }
-      setRulesLoaded(Boolean(found.armyRule));
-    }, 400);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [army, detachment]);
 
   const suffix = player?.id ?? "new";
 
@@ -178,47 +139,6 @@ export function OpponentPlayerForm({
           <DispositionSelect
             id={`opp-disposition-${suffix}`}
             defaultValue={player?.disposition}
-          />
-        </div>
-
-        <div className="col-12 col-md-6">
-          <label htmlFor={`opp-rule-army-${suffix}`} className="form-label">
-            Règle d&apos;armée
-            {rulesLoaded && armyRule.length > 0 ? (
-              <span className="badge text-bg-light ms-2">déjà connue</span>
-            ) : null}
-          </label>
-          <textarea
-            id={`opp-rule-army-${suffix}`}
-            name="armyRule"
-            className="form-control"
-            rows={2}
-            value={armyRule}
-            onChange={(event) => {
-              setArmyRule(event.target.value);
-              setRulesLoaded(false);
-            }}
-            placeholder="Saisie une seule fois, réutilisée pour toutes les listes de cette armée."
-          />
-        </div>
-
-        <div className="col-12 col-md-6">
-          <label htmlFor={`opp-rule-detach-${suffix}`} className="form-label">
-            Règle de détachement
-          </label>
-          <textarea
-            id={`opp-rule-detach-${suffix}`}
-            name="detachmentRule"
-            className="form-control"
-            rows={2}
-            value={detachmentRule}
-            onChange={(event) => setDetachmentRule(event.target.value)}
-            disabled={detachment.trim().length === 0}
-            placeholder={
-              detachment.trim().length === 0
-                ? "Renseigne d'abord un détachement."
-                : "Saisie une seule fois, réutilisée."
-            }
           />
         </div>
 

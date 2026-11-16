@@ -23,29 +23,6 @@ describe("table des missions primaires", () => {
     expect(new Set(names).size).toBe(EXPECTED_MISSION_COUNT);
   });
 
-  /**
-   * Un résumé manquant s'afficherait comme un vide, sans erreur : c'est exactement le genre
-   * de trou qu'on ne repère qu'au tournoi.
-   */
-  it("fournit un résumé pour chaque croisement", () => {
-    for (const own of DISPOSITIONS) {
-      for (const opponent of DISPOSITIONS) {
-        const mission = missionFor(own.value, opponent.value);
-        expect(mission?.summary, `${own.value} contre ${opponent.value}`).toBeTruthy();
-      }
-    }
-  });
-
-  it("n'emploie que les marqueurs d'emphase supportés, et les ferme", () => {
-    for (const own of DISPOSITIONS) {
-      for (const opponent of DISPOSITIONS) {
-        const summary = missionFor(own.value, opponent.value)!.summary;
-        expect((summary.match(/\*\*/g) ?? []).length % 2, summary).toBe(0);
-        expect((summary.match(/`/g) ?? []).length % 2, summary).toBe(0);
-      }
-    }
-  });
-
   it("restitue la diagonale", () => {
     expect(missionFor("TAKE_AND_HOLD", "TAKE_AND_HOLD")?.name).toBe("Battlefield Dominance");
     expect(missionFor("DISRUPTION", "DISRUPTION")?.name).toBe("Outmanoeuvre");

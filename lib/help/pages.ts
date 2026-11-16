@@ -93,12 +93,12 @@ export const PAGE_HELP: Readonly<Record<HelpPage, PageHelpContent>> = {
     purpose: "Les joueurs d'une équipe adverse et leurs listes.",
     coach: [
       "Pour chaque joueur : nom, armée, détachement, disposition et contenu de la liste.",
-      "Les règles d'armée et de détachement sont partagées : saisies une fois, elles s'affichent sur toutes les listes de la même armée.",
+      "L'armée, les détachements et les unités reconnues dans la liste renvoient à leur fiche sur Wahapedia (↗).",
       "La note du coach est visible par tes joueurs au moment d'estimer. Elle n'est pas modifiable par eux.",
       "« J'ai vérifié cette liste » indique, avec ton nom, que la liste saisie a été relue contre la liste officielle. Toi comme tes joueurs pouvez poser ce drapeau ; il disparaît si la liste est modifiée ensuite.",
     ],
     player: [
-      "Tu lis les listes adverses, les règles et la note de ton coach avant de poser tes estimés.",
+      "Tu lis les listes adverses et la note de ton coach avant de poser tes estimés.",
       "Après avoir relu une liste contre la liste officielle, clique « J'ai vérifié cette liste » : ton nom s'affiche sur la fiche pour toute l'équipe.",
     ],
   },
@@ -142,8 +142,8 @@ export const PAGE_HELP: Readonly<Record<HelpPage, PageHelpContent>> = {
     player: [
       "Pour chaque adversaire, choisis une valeur de 1 (très défavorable) à 5 (très favorable). Elle est enregistrée immédiatement.",
       "Le commentaire, facultatif, accompagne ta note : quelques mots que ton coach lit sur la matrice et pendant le pairing. Il s'enregistre quand tu quittes le champ.",
-      "« Voir la liste complète » déplie la liste adverse et ses règles.",
-      "La mission primaire du match se déduit de ta disposition face à celle de l'adversaire. Elle s'affiche dès que les deux sont renseignées ; la tienne se saisit dans « Ma liste ».",
+      "« Voir la liste complète » déplie la liste adverse ; l'armée, les détachements et les unités reconnues renvoient à Wahapedia (↗).",
+      "La mission primaire du match se déduit de ta disposition face à celle de l'adversaire. Elle s'affiche dès que les deux sont renseignées ; la tienne se saisit dans « Ma liste ». Son nom renvoie à la carte sur Wahapedia, avec les layouts de table A, B et C de l'affrontement.",
       "Tu peux corriger tes estimés jusqu'à ce que le coach les verrouille.",
       "« Estimés de l'équipe », en bas de page, montre en direct ce que tes coéquipiers ont posé contre cette équipe, avec leurs commentaires. Tu ne peux modifier que les tiens.",
     ],
@@ -192,7 +192,7 @@ export const PAGE_HELP: Readonly<Record<HelpPage, PageHelpContent>> = {
   teamLists: {
     purpose: "Les listes de tous les joueurs de ton équipe, sur une seule page.",
     coach: [
-      "Chaque fiche reprend l'armée, le détachement, la disposition et les règles partagées. Déplie « Liste détaillée » pour lire la liste.",
+      "Chaque fiche reprend l'armée, le détachement et la disposition, avec leurs liens Wahapedia. Déplie « Liste détaillée » pour lire la liste.",
       "Rien n'est modifiable ici : les fiches se corrigent depuis la page du tournoi.",
       "Une fiche « Liste à compléter » manque d'un détachement ou d'une disposition. « Aucun compte rattaché » signale que c'est à toi de la saisir.",
     ],

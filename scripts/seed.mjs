@@ -9,7 +9,7 @@
  * estimés des autres joueurs sont remplis, la matrice du coach reste donc réaliste.
  *
  * Crée un tournoi complet et réaliste : une équipe de 6, une équipe adverse de 6 avec
- * listes et règles, une ronde, et une matrice d'estimés entièrement remplie. De quoi
+ * leurs listes, une ronde, et une matrice d'estimés entièrement remplie. De quoi
  * ouvrir n'importe quel écran sans rien saisir à la main.
  *
  * Les données sont volontairement fictives (§53) : aucun nom réel, aucune donnée
@@ -83,24 +83,6 @@ const OPPONENT_PLAYERS = [
     list_content:
       "Personnages\nCapitaine-général\nShield-Captain en Allarus\n\nUnités\n10 Custodian Guard\n5 Allarus Custodians\n3 Vertus Praetors",
   },
-];
-
-const ARMY_RULES = [
-  ["Necrons", "Protocoles de réanimation : les figurines détruites peuvent revenir en jeu."],
-  ["Ultramarines", "Doctrines de combat : bonus offensif ou défensif selon la phase."],
-  ["Orks", "Vague verte : plus l'unité est nombreuse, plus elle frappe fort."],
-  ["Votann", "Jugement des ancêtres : marquage d'une cible pour la toucher plus sûrement."],
-  ["Death Guard", "Contagion : affaiblit les unités ennemies à proximité."],
-  ["Custodes", "Martyrs dorés : peu de figurines, mais chacune très résistante."],
-];
-
-const DETACHMENT_RULES = [
-  ["Necrons", "Awakened Dynasty", "Relance des réanimations autour des personnages."],
-  ["Ultramarines", "Gladius Task Force", "Ordres tactiques rejouables chaque tour."],
-  ["Orks", "War Horde", "Charge renforcée pour les unités nombreuses."],
-  ["Votann", "Hearthband", "Jugements supplémentaires à chaque tour."],
-  ["Death Guard", "Virulent Vectorium", "Portée de contagion étendue."],
-  ["Custodes", "Talons of the Emperor", "Sauvegardes améliorées contre les tirs."],
 ];
 
 /** Matrice d'estimés, une ligne par joueur de notre équipe. Valeurs 1 à 5 (§10.5). */
@@ -277,36 +259,6 @@ const opponentPlayers = await rest(
   "players",
   OPPONENT_PLAYERS.map((player) => ({ ...player, team_id: opponentTeam.id })),
 );
-
-// Les règles sont partagées entre tournois : on ne recrée que celles qui manquent.
-const knownArmies = await rest("GET", "army_rules?select=army");
-const knownKeys = new Set(knownArmies.map((row) => row.army.trim().toLowerCase()));
-const missingArmyRules = ARMY_RULES.filter(([army]) => !knownKeys.has(army.toLowerCase()));
-
-if (missingArmyRules.length > 0) {
-  await rest(
-    "POST",
-    "army_rules",
-    missingArmyRules.map(([army, rule]) => ({ army, rule })),
-  );
-}
-
-const knownDetachments = await rest("GET", "detachment_rules?select=army,detachment");
-const knownDetachmentKeys = new Set(
-  knownDetachments.map((row) => `${row.army.trim().toLowerCase()}|${row.detachment.trim().toLowerCase()}`),
-);
-const missingDetachmentRules = DETACHMENT_RULES.filter(
-  ([army, detachment]) =>
-    !knownDetachmentKeys.has(`${army.toLowerCase()}|${detachment.toLowerCase()}`),
-);
-
-if (missingDetachmentRules.length > 0) {
-  await rest(
-    "POST",
-    "detachment_rules",
-    missingDetachmentRules.map(([army, detachment, rule]) => ({ army, detachment, rule })),
-  );
-}
 
 await insertOne("rounds", {
   tournament_id: tournament.id,

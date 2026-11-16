@@ -74,8 +74,8 @@ d'administration, jamais un chemin applicatif.
 npm run seed
 ```
 
-Crée un tournoi complet et fictif (§53) : deux équipes de 6, listes adverses, règles
-d'armée et de détachement, notes du coach, une ronde et une matrice d'estimés remplie. Le
+Crée un tournoi complet et fictif (§53) : deux équipes de 6, listes adverses, notes du
+coach, une ronde et une matrice d'estimés remplie. Le
 script est rejouable — il remplace le tournoi portant le même nom et ne touche à rien
 d'autre.
 

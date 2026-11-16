@@ -20,7 +20,7 @@ export const GUIDE_ROLES: readonly GuideRole[] = [
     role: "Coach",
     lines: [
       "Crée le tournoi, compose l'équipe et rattache chaque joueur à son compte.",
-      "Saisit les équipes adverses, leurs listes, leurs dispositions et leurs règles.",
+      "Saisit les équipes adverses, leurs listes et leurs dispositions.",
       "Fait avancer chaque ronde d'un statut à l'autre et déroule le pairing.",
     ],
   },
@@ -49,7 +49,7 @@ export const GUIDE_CYCLE: readonly GuideStep[] = [
   {
     title: "Saisir les adversaires",
     who: "Coach",
-    body: "Une équipe adverse par ronde, avec pour chaque joueur son armée, son détachement, sa disposition et sa liste. Les règles d'armée et de détachement, saisies une fois, valent pour toutes les listes de la même armée.",
+    body: "Une équipe adverse par ronde, avec pour chaque joueur son armée, son détachement, sa disposition et sa liste. L'armée, les détachements et les unités reconnues renvoient à leur fiche sur Wahapedia.",
   },
   {
     title: "Créer la ronde",
@@ -90,4 +90,4 @@ export const GUIDE_PAIRING_CLOSING =
   "Après la dernière étape, il reste deux joueurs par équipe. Les deux derniers matchs se forment sans aucun choix : les deux attaquants refusés à la dernière étape s'affrontent, puis les deux joueurs restants.";
 
 export const GUIDE_MISSIONS =
-  "En V11, la mission primaire d'un match découle du croisement des dispositions des deux joueurs. Elle n'est pas la même pour les deux : chacun a la sienne, déterminée par sa disposition face à celle de l'autre. Tant qu'une des deux dispositions manque, aucune mission ne s'affiche.";
+  "En V11, la mission primaire d'un match découle du croisement des dispositions des deux joueurs. Elle n'est pas la même pour les deux : chacun a la sienne, déterminée par sa disposition face à celle de l'autre. Tant qu'une des deux dispositions manque, aucune mission ne s'affiche. Le texte de chaque mission et les trois layouts de table de l'affrontement se lisent sur Wahapedia, en lien depuis l'écran d'estimés.";

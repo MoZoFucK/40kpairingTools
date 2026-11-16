@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { requireCoach, requireUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { isDisposition } from "@/lib/lists/dispositions";
-import { ruleKey } from "@/lib/validation/army";
 import {
   hasErrors,
   optionalText,
@@ -91,13 +90,7 @@ export async function renameOpponentTeam(
   return { message: "Équipe enregistrée." };
 }
 
-/**
- * Enregistre un joueur adverse, sa liste, et met à jour le référentiel de règles.
- *
- * Les règles d'armée et de détachement sont saisies une fois puis réutilisées (§17) : si
- * le coach en fournit une, elle est écrite dans le référentiel partagé. Une règle vide ne
- * remplace jamais une règle existante — on n'efface pas par omission.
- */
+/** Enregistre un joueur adverse et sa liste. */
 export async function saveOpponentPlayer(
   _state: FormState,
   formData: FormData,
@@ -123,8 +116,6 @@ export async function saveOpponentPlayer(
   const listContent = optionalText(String(formData.get("listContent") ?? ""));
   const notes = optionalText(String(formData.get("notes") ?? ""));
   const rawDisposition = String(formData.get("disposition") ?? "");
-  const armyRule = optionalText(String(formData.get("armyRule") ?? ""));
-  const detachmentRule = optionalText(String(formData.get("detachmentRule") ?? ""));
 
   const row = {
     name: input.name.trim(),
@@ -143,13 +134,6 @@ export async function saveOpponentPlayer(
 
   if (error) {
     return { message: readableError(error.message) };
-  }
-
-  if (armyRule) {
-    await upsertArmyRule(row.army, armyRule);
-  }
-  if (detachmentRule && row.detachment) {
-    await upsertDetachmentRule(row.army, row.detachment, detachmentRule);
   }
 
   revalidatePath(`/tournaments/${tournamentId}/opponents/${teamId}`);
@@ -205,80 +189,4 @@ export async function setOpponentListVerified(
   revalidatePath(`/tournaments/${tournamentId}/opponents/${teamId}`);
   revalidatePath(`/tournaments/${tournamentId}/opponents`);
   return { ok: true };
-}
-
-/**
- * Règles d'armée du référentiel partagé, exposées à l'interface pour pré-remplir les
- * champs dès que le coach saisit une armée déjà connue.
- */
-export async function lookupRules(
-  army: string,
-  detachment?: string,
-): Promise<{ armyRule: string | null; detachmentRule: string | null }> {
-  const supabase = await createClient();
-  const key = ruleKey(army);
-
-  if (key.length === 0) {
-    return { armyRule: null, detachmentRule: null };
-  }
-
-  const { data: armyRows } = await supabase.from("army_rules").select("army, rule");
-  const armyRule =
-    armyRows?.find((row) => ruleKey(row.army) === key)?.rule ?? null;
-
-  let detachmentRule: string | null = null;
-  const detachmentKey = ruleKey(detachment ?? "");
-
-  if (detachmentKey.length > 0) {
-    const { data: detachmentRows } = await supabase
-      .from("detachment_rules")
-      .select("army, detachment, rule");
-    detachmentRule =
-      detachmentRows?.find(
-        (row) => ruleKey(row.army) === key && ruleKey(row.detachment) === detachmentKey,
-      )?.rule ?? null;
-  }
-
-  return { armyRule, detachmentRule };
-}
-
-async function upsertArmyRule(army: string, rule: string): Promise<void> {
-  const supabase = await createClient();
-  const key = ruleKey(army);
-
-  const { data } = await supabase.from("army_rules").select("id, army");
-  const existing = data?.find((row) => ruleKey(row.army) === key);
-
-  if (existing) {
-    await supabase.from("army_rules").update({ rule }).eq("id", existing.id);
-  } else {
-    await supabase.from("army_rules").insert({ army: army.trim(), rule });
-  }
-}
-
-async function upsertDetachmentRule(
-  army: string,
-  detachment: string,
-  rule: string,
-): Promise<void> {
-  const supabase = await createClient();
-  const armyKeyValue = ruleKey(army);
-  const detachmentKeyValue = ruleKey(detachment);
-
-  const { data } = await supabase
-    .from("detachment_rules")
-    .select("id, army, detachment");
-  const existing = data?.find(
-    (row) =>
-      ruleKey(row.army) === armyKeyValue &&
-      ruleKey(row.detachment) === detachmentKeyValue,
-  );
-
-  if (existing) {
-    await supabase.from("detachment_rules").update({ rule }).eq("id", existing.id);
-  } else {
-    await supabase
-      .from("detachment_rules")
-      .insert({ army: army.trim(), detachment: detachment.trim(), rule });
-  }
 }

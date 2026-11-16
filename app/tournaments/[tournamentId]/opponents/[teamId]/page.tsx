@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
 import { canManageTeam } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
-import { ruleKey } from "@/lib/validation/army";
 import { ArmyCard } from "@/components/opponents/ArmyCard";
 import { ListVerification } from "@/components/opponents/ListVerification";
 import { isTournamentClosed } from "@/lib/rounds/status";
@@ -10,8 +9,13 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { PageHelp } from "@/components/help/PageHelp";
 import { endingAt, opponentsTrail } from "@/lib/navigation/trail";
 import { OpponentPlayerForm } from "./OpponentPlayerForm";
-import { OpponentRoster, type PlayerRules } from "./OpponentRoster";
-import { wahapediaLinks } from "@/lib/wahapedia/links";
+import { OpponentRoster } from "./OpponentRoster";
+import {
+  WAHAPEDIA_DETACHMENT_NAMES,
+  WAHAPEDIA_FACTION_NAMES,
+  wahapediaLinks,
+  type WahapediaLinks,
+} from "@/lib/wahapedia/links";
 import { OpponentTeamForm } from "./OpponentTeamForm";
 
 export default async function OpponentTeamPage({
@@ -63,15 +67,7 @@ export default async function OpponentTeamPage({
         : null,
   }));
 
-  // Référentiel de règles, rapproché en mémoire : quelques dizaines de lignes tout au plus.
-  const [
-    { data: armyRules },
-    { data: detachmentRules },
-    { data: tournament },
-    { data: rounds },
-  ] = await Promise.all([
-    supabase.from("army_rules").select("army, rule"),
-    supabase.from("detachment_rules").select("army, detachment, rule"),
+  const [{ data: tournament }, { data: rounds }] = await Promise.all([
     supabase
       .from("tournaments")
       .select("name")
@@ -85,37 +81,23 @@ export default async function OpponentTeamPage({
     (rounds ?? []).map((round) => round.status),
   );
 
-  const rules: Record<string, PlayerRules> = {};
-  for (const player of players) {
-    const key = ruleKey(player.army);
-    const detachmentKey = ruleKey(player.detachment ?? "");
-
-    rules[player.id] = {
-      armyRule: armyRules?.find((row) => ruleKey(row.army) === key)?.rule,
-      detachmentRule:
-        detachmentKey.length > 0
-          ? detachmentRules?.find(
-              (row) =>
-                ruleKey(row.army) === key &&
-                ruleKey(row.detachment) === detachmentKey,
-            )?.rule
-          : undefined,
-      wahapedia: wahapediaLinks(player.army, player.detachment, player.listContent),
-    };
-  }
-
-  // Autocomplétion alimentée par ce qui a déjà été saisi, sans référentiel fermé.
-  const knownArmies = [
-    ...new Set([
-      ...(armyRules ?? []).map((row) => row.army.trim()),
-      ...players.map((player) => player.army.trim()),
+  const links: Record<string, WahapediaLinks | null> = Object.fromEntries(
+    players.map((player) => [
+      player.id,
+      wahapediaLinks(player.army, player.detachment, player.listContent),
     ]),
+  );
+
+  // Autocomplétion : ce qui a déjà été saisi, plus les noms officiels de Wahapedia. Une
+  // proposition, pas un référentiel fermé — le champ reste libre.
+  const knownArmies = [
+    ...new Set([...WAHAPEDIA_FACTION_NAMES, ...players.map((player) => player.army.trim())]),
   ].sort();
 
   const knownDetachments = [
     ...new Set(
       [
-        ...(detachmentRules ?? []).map((row) => row.detachment.trim()),
+        ...WAHAPEDIA_DETACHMENT_NAMES,
         ...players.map((player) => player.detachment?.trim() ?? ""),
       ].filter((value) => value.length > 0),
     ),
@@ -165,7 +147,7 @@ export default async function OpponentTeamPage({
             players={players}
             knownArmies={knownArmies}
             knownDetachments={knownDetachments}
-            rules={rules}
+            links={links}
             canVerify={canVerify}
           />
         ) : (
@@ -181,9 +163,7 @@ export default async function OpponentTeamPage({
                     listContent: player.listContent,
                     notes: player.notes,
                     disposition: player.disposition,
-                    armyRule: rules[player.id]?.armyRule ?? null,
-                    detachmentRule: rules[player.id]?.detachmentRule ?? null,
-                    wahapedia: rules[player.id]?.wahapedia ?? null,
+                    wahapedia: links[player.id] ?? null,
                   }}
                   footer={
                     <ListVerification

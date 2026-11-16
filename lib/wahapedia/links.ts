@@ -41,8 +41,16 @@ export interface WahapediaLinks {
   units: Readonly<Record<string, string>>;
 }
 
-/** Édition dont proviennent les liens, pour la mention en pied de fiche. */
+/** Édition dont proviennent les liens. */
 export const WAHAPEDIA_EDITION = index.edition;
+
+/** Noms officiels des factions, pour l'autocomplétion de l'armée. */
+export const WAHAPEDIA_FACTION_NAMES: readonly string[] = FACTIONS.map((faction) => faction.name);
+
+/** Noms officiels des détachements, toutes factions confondues, pour l'autocomplétion. */
+export const WAHAPEDIA_DETACHMENT_NAMES: readonly string[] = [
+  ...new Set(FACTIONS.flatMap((faction) => faction.detachments)),
+];
 
 /**
  * Forme comparable d'un nom : sans accents, sans apostrophes, en minuscules, mots séparés
