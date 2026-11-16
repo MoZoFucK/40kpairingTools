@@ -292,7 +292,7 @@
 }
 
 /*
- * Sur les pages à colonne étroite (« Mes estimés », 36rem), le fil d'Ariane passait sur
+ * Sur les pages à colonne étroite (« Mes estimés », 36 à 48rem), le fil d'Ariane passait sur
  * deux lignes. Il garde l'alignement à gauche du contenu mais peut déborder à droite de
  * la colonne, jusqu'au bord de l'écran : 50vw + 50 % = moitié droite de l'écran plus
  * moitié du conteneur centré. Il ne revient à la ligne que si l'écran est vraiment trop
@@ -301,6 +301,22 @@
 .app-breadcrumb-nav {
   width: max-content;
   max-width: calc(50vw + 50% - 1rem);
+}
+
+/*
+ * Colonne de saisie de « Mes estimés » : étroite sur mobile, un peu plus large sur PC où
+ * les cartes d'adversaire (liste, mission, layouts) manquaient d'air. La matrice de
+ * l'équipe, en dessous, n'y est pas soumise et occupe toute la largeur.
+ */
+.estimates-entry {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 992px) {
+  .estimates-entry {
+    max-width: 48rem;
+  }
 }
 
 /* ---------------------------------------------------------------------------

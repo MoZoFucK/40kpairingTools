@@ -140,31 +140,39 @@ export default async function MyEstimatesPage({
 
   const statuses = (rounds ?? []).map((round) => round.status);
 
+  /*
+   * Deux largeurs sur une même page : la saisie reste une colonne de lecture (cartes
+   * d'adversaire, mobile d'abord), la matrice de l'équipe prend toute la largeur de la
+   * fenêtre — avec six colonnes de joueurs et leurs commentaires, elle se lit mal à
+   * l'étroit.
+   */
   return (
-    <div className="container py-4" style={{ maxWidth: "36rem" }}>
-      <Breadcrumb items={trail} />
-      <PageHelp page="estimates" />
+    <div className="container-fluid py-4 px-3 px-lg-4">
+      <div className="estimates-entry">
+        <Breadcrumb items={trail} />
+        <PageHelp page="estimates" />
 
-      <h1 className="h5 mb-1">Mes estimés — contre {team.name}</h1>
-      <p className="text-body-secondary small">
-        {me.name} · {me.army}
-        {me.disposition ? (
-          <>
-            {" · "}
-            <DispositionBadge disposition={me.disposition} />
-          </>
-        ) : null}
-      </p>
+        <h1 className="h5 mb-1">Mes estimés — contre {team.name}</h1>
+        <p className="text-body-secondary small">
+          {me.name} · {me.army}
+          {me.disposition ? (
+            <>
+              {" · "}
+              <DispositionBadge disposition={me.disposition} />
+            </>
+          ) : null}
+        </p>
 
-      <MyEstimates
-        playerId={me.id}
-        myDisposition={me.disposition}
-        tournamentId={tournamentId}
-        targets={targets}
-        scale={tournament?.estimate_scale ?? DEFAULT_ESTIMATE_SCALE}
-        disabled={!areTeamEstimatesEditable(statuses)}
-        closedReason={teamEstimatesClosedReason(statuses)}
-      />
+        <MyEstimates
+          playerId={me.id}
+          myDisposition={me.disposition}
+          tournamentId={tournamentId}
+          targets={targets}
+          scale={tournament?.estimate_scale ?? DEFAULT_ESTIMATE_SCALE}
+          disabled={!areTeamEstimatesEditable(statuses)}
+          closedReason={teamEstimatesClosedReason(statuses)}
+        />
+      </div>
 
       <section className="mt-5">
         <h2 className="h6 mb-1">Estimés de l&apos;équipe</h2>
