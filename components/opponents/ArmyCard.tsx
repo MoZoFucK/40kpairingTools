@@ -1,6 +1,8 @@
 import { DispositionBadge } from "@/components/lists/DispositionBadge";
 import { dispositionLabel } from "@/lib/lists/dispositions";
 import { parseListSections } from "@/lib/validation/army";
+import type { WahapediaLinks } from "@/lib/wahapedia/links";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 
 /**
  * Fiche d'une liste adverse (§16).
@@ -20,6 +22,8 @@ export interface ArmyCardData {
   notes?: string | null;
   armyRule?: string | null;
   detachmentRule?: string | null;
+  /** Calculés côté serveur (lib/wahapedia/links.ts) : l'index ne part pas au navigateur. */
+  wahapedia?: WahapediaLinks | null;
 }
 
 /**
@@ -64,14 +68,25 @@ export function ArmyCard({
   footer?: React.ReactNode;
 }) {
   const sections = player.listContent ? parseListSections(player.listContent) : [];
+  const links = player.wahapedia ?? null;
 
   return (
     <article className="card h-100">
       <div className="card-body">
         <h3 className="h6 mb-1">{player.name}</h3>
-        <p className="text-body-secondary mb-0">{player.army}</p>
+        <p className="text-body-secondary mb-0">
+          <ExternalLink href={links?.army}>{player.army}</ExternalLink>
+        </p>
         {player.detachment ? (
-          <p className="text-body-secondary small mb-0">{player.detachment}</p>
+          <p className="text-body-secondary small mb-0">
+            {links && links.detachments.length > 0
+              ? links.detachments.map((part, index) => (
+                  <ExternalLink key={index} href={part.url}>
+                    {part.text}
+                  </ExternalLink>
+                ))
+              : player.detachment}
+          </p>
         ) : null}
         {player.listName ? (
           <p className="fst-italic small text-body-secondary mb-0">{player.listName}</p>
@@ -120,7 +135,9 @@ export function ArmyCard({
                 </h4>
                 <ul className="list-unstyled small mb-0">
                   {section.entries.map((entry, index) => (
-                    <li key={`${section.title}-${index}`}>{entry}</li>
+                    <li key={`${section.title}-${index}`}>
+                      <ExternalLink href={links?.units[entry]}>{entry}</ExternalLink>
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -131,6 +148,12 @@ export function ArmyCard({
         {!compact && sections.length === 0 ? (
           <p className="text-body-secondary small mt-3 mb-0">
             Aucune liste détaillée n&apos;a été saisie pour ce joueur.
+          </p>
+        ) : null}
+
+        {links ? (
+          <p className="text-body-secondary small mt-3 mb-0" style={{ fontSize: "0.75rem" }}>
+            Liens ↗ vers Wahapedia, site de fans non officiel.
           </p>
         ) : null}
       </div>

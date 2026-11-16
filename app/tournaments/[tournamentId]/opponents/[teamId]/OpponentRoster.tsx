@@ -11,6 +11,14 @@ import {
   OpponentPlayerForm,
   type EditableOpponent,
 } from "./OpponentPlayerForm";
+import type { WahapediaLinks } from "@/lib/wahapedia/links";
+
+/** Règles et liens d'une fiche, préparés côté serveur par la page. */
+export interface PlayerRules {
+  armyRule?: string;
+  detachmentRule?: string;
+  wahapedia?: WahapediaLinks | null;
+}
 
 export function OpponentRoster({
   tournamentId,
@@ -28,9 +36,7 @@ export function OpponentRoster({
   })[];
   knownArmies: readonly string[];
   knownDetachments: readonly string[];
-  rules: Readonly<
-    Record<string, { armyRule?: string; detachmentRule?: string }>
-  >;
+  rules: Readonly<Record<string, PlayerRules>>;
   canVerify: boolean;
 }) {
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -72,6 +78,7 @@ export function OpponentRoster({
                 disposition: player.disposition,
                 armyRule: rules[player.id]?.armyRule ?? null,
                 detachmentRule: rules[player.id]?.detachmentRule ?? null,
+                wahapedia: rules[player.id]?.wahapedia ?? null,
               }}
               footer={
                 <div className="d-flex flex-column gap-2">

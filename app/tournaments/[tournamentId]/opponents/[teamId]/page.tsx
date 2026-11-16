@@ -10,7 +10,8 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { PageHelp } from "@/components/help/PageHelp";
 import { endingAt, opponentsTrail } from "@/lib/navigation/trail";
 import { OpponentPlayerForm } from "./OpponentPlayerForm";
-import { OpponentRoster } from "./OpponentRoster";
+import { OpponentRoster, type PlayerRules } from "./OpponentRoster";
+import { wahapediaLinks } from "@/lib/wahapedia/links";
 import { OpponentTeamForm } from "./OpponentTeamForm";
 
 export default async function OpponentTeamPage({
@@ -84,8 +85,7 @@ export default async function OpponentTeamPage({
     (rounds ?? []).map((round) => round.status),
   );
 
-  const rules: Record<string, { armyRule?: string; detachmentRule?: string }> =
-    {};
+  const rules: Record<string, PlayerRules> = {};
   for (const player of players) {
     const key = ruleKey(player.army);
     const detachmentKey = ruleKey(player.detachment ?? "");
@@ -100,6 +100,7 @@ export default async function OpponentTeamPage({
                 ruleKey(row.detachment) === detachmentKey,
             )?.rule
           : undefined,
+      wahapedia: wahapediaLinks(player.army, player.detachment, player.listContent),
     };
   }
 
@@ -182,6 +183,7 @@ export default async function OpponentTeamPage({
                     disposition: player.disposition,
                     armyRule: rules[player.id]?.armyRule ?? null,
                     detachmentRule: rules[player.id]?.detachmentRule ?? null,
+                    wahapedia: rules[player.id]?.wahapedia ?? null,
                   }}
                   footer={
                     <ListVerification

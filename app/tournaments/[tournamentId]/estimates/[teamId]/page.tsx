@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { areTeamEstimatesEditable, teamEstimatesClosedReason } from "@/lib/rounds/status";
 import { DispositionBadge } from "@/components/lists/DispositionBadge";
 import { ruleKey } from "@/lib/validation/army";
+import { wahapediaLinks } from "@/lib/wahapedia/links";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { PageHelp } from "@/components/help/PageHelp";
 import { endingAt, estimatesTrail } from "@/lib/navigation/trail";
@@ -144,6 +145,7 @@ export default async function MyEstimatesPage({
                 (row) => ruleKey(row.army) === key && ruleKey(row.detachment) === detachKey,
               )?.rule ?? null)
             : null,
+        wahapedia: wahapediaLinks(opponent.army, opponent.detachment, opponent.list_content),
       },
       value: estimate?.value ?? null,
       comment: estimate?.comment ?? null,

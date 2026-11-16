@@ -150,6 +150,23 @@ a pas, de sorte que chaque équipe — la nôtre comme les adverses — aligne a
 liste de chaque disposition (une équipe de 6 a donc un doublon). Une disposition déjà
 saisie est conservée. `npm run beta:dataset` applique le même tirage à la création.
 
+### Liens Wahapedia
+
+```bash
+npm run wahapedia:sync              # 11e édition (wh40k11ed)
+npm run wahapedia:sync -- wh40k12ed # autre édition
+```
+
+Les fiches de liste proposent des liens vers [Wahapedia](https://wahapedia.ru) : page de
+la faction, détachement, et chaque ligne de liste reconnue comme une unité. Le script
+télécharge les exports CSV publiés par le site (page « Data Export ») et en garde les noms
+et adresses dans `lib/wahapedia/index.json`, versionné. Le bloc « Mission primaire » de la
+saisie des estimés renvoie à la carte de chaque mission et aux trois layouts de table
+(A, B, C) de la paire de dispositions, relevés dans la page du pack Warhammer Teams
+(`lib/wahapedia/layouts.json`). Aucun texte de règle n'est copié
+et l'application n'appelle jamais Wahapedia à l'exécution. À relancer à chaque sortie de
+codex ou de nouvelle édition.
+
 ## Commandes
 
 ```bash
@@ -161,6 +178,7 @@ npm run build     # build de production
 npm run seed      # jeu de données de démonstration
 npm run import:xlsx -- <fichier.xlsx>   # import du classeur de l'équipe
 npm run beta:dataset -- --yes           # jeu de bêta-test (destructif)
+npm run wahapedia:sync                  # index des liens Wahapedia
 ```
 
 ### Tests de bout en bout

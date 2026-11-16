@@ -16,6 +16,7 @@
     "import:xlsx": "node scripts/import-xlsx.mjs",
     "beta:dataset": "node scripts/beta-dataset.mjs",
     "dispositions:random": "node scripts/random-dispositions.mjs",
+    "wahapedia:sync": "node scripts/wahapedia-sync.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

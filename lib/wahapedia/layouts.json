@@ -1,0 +1,81 @@
+{
+  "edition": "wh40k11ed",
+  "pack": "wh40k11ed/the-rules/warhammer-teams/",
+  "layouts": {
+    "DISRUPTION|DISRUPTION": {
+      "A": "wh40k11ed/img/maps/layouts/01_Disruption_vs_Disruption_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/02_Disruption_vs_Disruption_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/03_Disruption_vs_Disruption_Layout_C.png"
+    },
+    "DISRUPTION|PRIORITY_ASSETS": {
+      "A": "wh40k11ed/img/maps/layouts/04_Disruption_vs_Priority_Assets_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/05_Disruption_vs_Priority_Assets_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/06_Disruption_vs_Priority_Assets_Layout_C.png"
+    },
+    "DISRUPTION|PURGE_THE_FOE": {
+      "A": "wh40k11ed/img/maps/layouts/13_Purge_the_Foe_vs_Disruption_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/14_Purge_the_Foe_vs_Disruption_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/15_Purge_the_Foe_vs_Disruption_Layout_C.png"
+    },
+    "DISRUPTION|RECONNAISSANCE": {
+      "A": "wh40k11ed/img/maps/layouts/07_Disruption_vs_Reconnaissance_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/08_Disruption_vs_Reconnaissance_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/09_Disruption_vs_Reconnaissance_Layout_C.png"
+    },
+    "DISRUPTION|TAKE_AND_HOLD": {
+      "A": "wh40k11ed/img/maps/layouts/31_Take_and_Hold_vs_Disruption_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/32_Take_and_Hold_vs_Disruption_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/33_Take_and_Hold_vs_Disruption_Layout_C.png"
+    },
+    "PRIORITY_ASSETS|PRIORITY_ASSETS": {
+      "A": "wh40k11ed/img/maps/layouts/10_Priority_Assets_vs_Priority_Assets_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/11_Priority_Assets_vs_Priority_Assets_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/12_Priority_Assets_vs_Priority_Assets_Layout_C.png"
+    },
+    "PRIORITY_ASSETS|PURGE_THE_FOE": {
+      "A": "wh40k11ed/img/maps/layouts/16_Purge_the_Foe_vs_Priority_Assets_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/17_Purge_the_Foe_vs_Priority_Assets_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/18_Purge_the_Foe_vs_Priority_Assets_Layout_C.png"
+    },
+    "PRIORITY_ASSETS|RECONNAISSANCE": {
+      "A": "wh40k11ed/img/maps/layouts/25_Reconnaissance_vs_Priority_Assets_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/26_Reconnaissance_vs_Priority_Assets_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/27_Reconnaissance_vs_Priority_Assets_Layout_C.png"
+    },
+    "PRIORITY_ASSETS|TAKE_AND_HOLD": {
+      "A": "wh40k11ed/img/maps/layouts/34_Take_and_Hold_vs_Priority_Assets_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/35_Take_and_Hold_vs_Priority_Assets_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/36_Take_and_Hold_vs_Priority_Assets_Layout_C.png"
+    },
+    "PURGE_THE_FOE|PURGE_THE_FOE": {
+      "A": "wh40k11ed/img/maps/layouts/19_Purge_the_Foe_vs_Purge_the_Foe_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/20_Purge_the_Foe_vs_Purge_the_Foe_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/21_Purge_the_Foe_vs_Purge_the_Foe_Layout_C.png"
+    },
+    "PURGE_THE_FOE|RECONNAISSANCE": {
+      "A": "wh40k11ed/img/maps/layouts/22_Purge_the_Foe_vs_Reconnaissance_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/23_Purge_the_Foe_vs_Reconnaissance_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/24_Purge_the_Foe_vs_Reconnaissance_Layout_C.png"
+    },
+    "PURGE_THE_FOE|TAKE_AND_HOLD": {
+      "A": "wh40k11ed/img/maps/layouts/37_Take_and_Hold_vs_Purge_the_Foe_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/38_Take_and_Hold_vs_Purge_the_Foe_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/39_Take_and_Hold_vs_Purge_the_Foe_Layout_C.png"
+    },
+    "RECONNAISSANCE|RECONNAISSANCE": {
+      "A": "wh40k11ed/img/maps/layouts/28_Reconnaissance_vs_Reconnaissance_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/29_Reconnaissance_vs_Reconnaissance_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/30_Reconnaissance_vs_Reconnaissance_Layout_C.png"
+    },
+    "RECONNAISSANCE|TAKE_AND_HOLD": {
+      "A": "wh40k11ed/img/maps/layouts/40_Take_and_Hold_vs_Reconnaissance_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/41_Take_and_Hold_vs_Reconnaissance_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/42_Take_and_Hold_vs_Reconnaissance_Layout_C.png"
+    },
+    "TAKE_AND_HOLD|TAKE_AND_HOLD": {
+      "A": "wh40k11ed/img/maps/layouts/43_Take_and_Hold_vs_Take_and_Hold_Layout_A.png",
+      "B": "wh40k11ed/img/maps/layouts/44_Take_and_Hold_vs_Take_and_Hold_Layout_B.png",
+      "C": "wh40k11ed/img/maps/layouts/45_Take_and_Hold_vs_Take_and_Hold_Layout_C.png"
+    }
+  }
+}

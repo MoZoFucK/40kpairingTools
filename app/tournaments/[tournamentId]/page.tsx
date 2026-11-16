@@ -5,6 +5,7 @@ import { canManageTeam } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { teamSizeNotice } from "@/lib/validation/team";
 import { describeMissing, missingListFields } from "@/lib/lists/completeness";
+import { wahapediaLinks } from "@/lib/wahapedia/links";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { PageHelp } from "@/components/help/PageHelp";
 import { endingAt, tournamentsTrail } from "@/lib/navigation/trail";
@@ -59,6 +60,7 @@ export default async function TournamentPage({
     userId: player.user_id,
     disposition: player.disposition,
     missing: missingListFields(player),
+    wahapedia: wahapediaLinks(player.army, player.detachment, player.list_content),
   }));
 
   const isPlayerHere = roster.some((player) => player.userId === user.id);
@@ -237,6 +239,7 @@ export default async function TournamentPage({
                           listName: player.listName,
                           listContent: player.listContent,
                           disposition: player.disposition,
+                          wahapedia: player.wahapedia,
                         }}
                         footer={
                           isMe || player.missing.length > 0 ? (

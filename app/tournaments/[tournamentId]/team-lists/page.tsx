@@ -4,6 +4,7 @@ import { canManageTeam } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { describeMissing, missingListFields } from "@/lib/lists/completeness";
 import { ruleKey } from "@/lib/validation/army";
+import { wahapediaLinks } from "@/lib/wahapedia/links";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { PageHelp } from "@/components/help/PageHelp";
 import { ArmyCard } from "@/components/opponents/ArmyCard";
@@ -83,6 +84,7 @@ export default async function TeamListsPage({
                   ruleKey(row.army) === key && ruleKey(row.detachment) === detachmentKey,
               )?.rule ?? null)
             : null,
+        wahapedia: wahapediaLinks(player.army, player.detachment, player.list_content),
       },
     };
   });
