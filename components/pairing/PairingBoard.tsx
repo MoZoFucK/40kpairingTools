@@ -11,6 +11,7 @@ import { estimateLevel, type EstimateScaleSize } from "@/lib/estimates/scale";
 import { EstimateComments } from "@/components/estimates/EstimateComments";
 import { replayActions } from "@/lib/pairing/engine";
 import { missionFor as lookupMission } from "@/lib/lists/missions";
+import { DispositionBadge } from "@/components/lists/DispositionBadge";
 import { dispositionColor } from "@/lib/lists/dispositions";
 import { describeStoredAction } from "@/lib/pairing/journal";
 import { toEngineAction, type StoredPairingAction } from "@/lib/pairing/persistence";
@@ -188,6 +189,7 @@ export function PairingBoard({
                   >
                     <div className="fw-semibold">{opponent.name}</div>
                     <div className="fw-normal text-body-secondary">{opponent.army}</div>
+                    <DispositionBadge disposition={opponent.disposition} />
                   </th>
                 ))}
               </tr>
@@ -201,6 +203,7 @@ export function PairingBoard({
                     <th scope="row" className="small">
                       <div className="fw-semibold">{ourPlayer.name}</div>
                       <div className="fw-normal text-body-secondary">{ourPlayer.army}</div>
+                      <DispositionBadge disposition={ourPlayer.disposition} />
                     </th>
 
                     {opponentPlayers.map((opponent) => {

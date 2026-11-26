@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { MatrixPlayer } from "@/lib/estimates/matrix";
 import { estimateLevel, type EstimateScaleSize } from "@/lib/estimates/scale";
-import { listSummary } from "@/lib/lists/summary";
+import { ListSummary } from "@/components/lists/ListSummary";
 import type { PairingState, Side } from "@/lib/pairing/types";
 import { getPossibleSelections } from "@/lib/pairing/selectors";
 import type { EstimateValue } from "@/types/domain";
@@ -58,7 +58,7 @@ function PlayerButton({
     >
       <span className="min-w-0">
         <span className="fw-semibold d-block">{player.name}</span>
-        <span className="small d-block">{listSummary(player)}</span>
+        <ListSummary player={player} className="small d-block" />
         {mission ? (
           <span className="badge text-bg-info mt-1">{mission}</span>
         ) : null}
@@ -85,9 +85,11 @@ function PlayerButton({
  * attaquants en ayant sous les yeux ce qu'ils affronteront.
  */
 function DefenderList({ player }: { player: MatrixPlayer | undefined }) {
-  const summary = player ? listSummary(player) : "";
-  return summary ? (
-    <span className="fw-normal text-body-secondary small"> — {summary}</span>
+  return player ? (
+    <span className="fw-normal text-body-secondary small">
+      {" — "}
+      <ListSummary player={player} />
+    </span>
   ) : null;
 }
 
@@ -162,9 +164,10 @@ export function PairingStep({
                 {chosen ? (
                   <p className="mb-0">
                     ✓ {players.get(chosen)?.name} —{" "}
-                    <span className="text-body-secondary">
-                      {listSummary(players.get(chosen)!)}
-                    </span>
+                    <ListSummary
+                      player={players.get(chosen)!}
+                      className="text-body-secondary"
+                    />
                   </p>
                 ) : (
                   <div className="d-grid gap-2">

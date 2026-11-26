@@ -20,9 +20,19 @@ export interface SummarisableList {
  *
  * Le détachement est restitué tel qu'il a été saisi, sans découpage ni normalisation :
  * c'est du texte libre, et une liste peut en aligner plusieurs.
+ *
+ * `withDisposition: false` omet la disposition, quand elle est affichée à part en
+ * pastille colorée (voir `ListSummary`).
  */
-export function listSummary(player: SummarisableList): string {
-  return [player.army, player.detachment, dispositionShortLabel(player.disposition)]
+export function listSummary(
+  player: SummarisableList,
+  { withDisposition = true }: { withDisposition?: boolean } = {},
+): string {
+  return [
+    player.army,
+    player.detachment,
+    withDisposition ? dispositionShortLabel(player.disposition) : null,
+  ]
     .map((segment) => segment?.trim())
     .filter((segment): segment is string => Boolean(segment))
     .join(" — ");
